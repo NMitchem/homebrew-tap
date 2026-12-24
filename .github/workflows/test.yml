@@ -21,9 +21,10 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7.0.1
+      - run: brew tap nmitchem/tap "$GITHUB_WORKSPACE"
+      - if: matrix.os == 'macos-latest' # on Intel, Homebrew has to build the style checker's helpers, which takes over half an hour
+        run: brew style nmitchem/tap
       - run: |
-          brew tap nmitchem/tap "$GITHUB_WORKSPACE"
-          brew style nmitchem/tap
           for name in ${{ matrix.tools }}; do
             brew install "nmitchem/tap/$name"
             brew test "nmitchem/tap/$name"
