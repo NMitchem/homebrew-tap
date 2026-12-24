@@ -12,3 +12,5 @@ Small, clickable terminal tools for people who work with Claude Code. Each also 
 | `brew install nmitchem/tap/doodlebug` | Nothing: you [draw on a screenshot](https://github.com/NMitchem/doodlebug) and Claude sees what you mean |
 
 They're for macOS, and need a terminal that can show pictures: Rex, Ghostty, kitty or WezTerm.
+
+On an Intel Mac, `whydisk` and `fanclub` install as quickly as anywhere. The other four need Python, which Homebrew no longer has ready-made for Intel, so it spends a long time building it. Use the `uv` command in their READMEs instead.
