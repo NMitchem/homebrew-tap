@@ -1,0 +1,28 @@
+# Installs every tool the way someone new would.
+name: test
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: |
+          brew tap nmitchem/tap "$GITHUB_WORKSPACE"
+          brew style nmitchem/tap
+          for f in Formula/*.rb; do
+            name=$(basename "$f" .rb)
+            brew install "nmitchem/tap/$name"
+            brew test "nmitchem/tap/$name"
+            "$name" --version
+          done
